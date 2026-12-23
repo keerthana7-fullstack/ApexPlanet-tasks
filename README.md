@@ -1,2 +1,2 @@
-# ApexPlanet-task-1
+# ApexPlanet-tasks
 My first Webpage using HTML,CSS, JAVASCRIPT 
