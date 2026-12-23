@@ -9,6 +9,7 @@
 body { background:#eef6f3; color:#222; }
 nav { display:flex; justify-content:space-between; align-items:center; background:#0b6e4f; color:white; padding:15px 30px; }
 nav ul { display:flex; gap:20px; list-style:none; }
+nav li { background:transparent; padding:0; margin:0; }
 nav a { color:white; text-decoration:none; font-weight:bold; }
 .container { max-width:1100px; margin:30px auto; padding:20px; }
 h1 { text-align:center; color:#0b6e4f; margin-bottom:25px; }
@@ -22,7 +23,7 @@ button:hover { background:#095c42; }
 .success { color:green; font-weight:bold; margin-top:10px; }
 .todo-input { display:flex; gap:10px; }
 .todo-input input { flex:1; }
-li { display:flex; justify-content:space-between; align-items:center; background:#eef6f3; padding:12px; margin-top:10px; border-radius:8px; list-style:none; }
+#taskList li { display:flex; justify-content:space-between; align-items:center; background:#eef6f3; padding:12px; margin-top:10px; border-radius:8px; list-style:none; }
 .delete { background:red; padding:7px 12px; }
 @media (max-width:768px) {
   .grid { grid-template-columns:1fr; }
