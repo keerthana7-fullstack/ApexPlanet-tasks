@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Task 2 - ApexPlanet</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:Arial, sans-serif; }
+body { background:#eef6f3; color:#222; }
+nav { display:flex; justify-content:space-between; align-items:center; background:#0b6e4f; color:white; padding:15px 30px; }
+nav ul { display:flex; gap:20px; list-style:none; }
+nav a { color:white; text-decoration:none; font-weight:bold; }
+.container { max-width:1100px; margin:30px auto; padding:20px; }
+h1 { text-align:center; color:#0b6e4f; margin-bottom:25px; }
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:25px; }
+.card { background:white; padding:25px; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.1); }
+.card h2 { color:#0b6e4f; margin-bottom:15px; }
+input, textarea { width:100%; padding:12px; margin:8px 0; border:1px solid #ccc; border-radius:8px; }
+button { background:#0b6e4f; color:white; border:none; padding:12px 20px; border-radius:8px; cursor:pointer; font-weight:bold; }
+button:hover { background:#095c42; }
+.error { color:red; font-size:14px; }
+.success { color:green; font-weight:bold; margin-top:10px; }
+.todo-input { display:flex; gap:10px; }
+.todo-input input { flex:1; }
+li { display:flex; justify-content:space-between; align-items:center; background:#eef6f3; padding:12px; margin-top:10px; border-radius:8px; list-style:none; }
+.delete { background:red; padding:7px 12px; }
+@media (max-width:768px) {
+  .grid { grid-template-columns:1fr; }
+  nav { flex-direction:column; gap:10px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <h2>ApexPlanet Task 2</h2>
+  <ul>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#todo">To-Do List</a></li>
+  </ul>
+</nav>
+
+<div class="container">
+  <h1>Intermediate HTML, CSS & JavaScript</h1>
+
+  <div class="grid">
+
+    <div class="card" id="contact">
+      <h2>Contact Form</h2>
+      <form id="contactForm">
+        <input type="text" id="name" placeholder="Enter your name">
+        <input type="email" id="email" placeholder="Enter your email">
+        <textarea id="message" rows="4" placeholder="Enter your message"></textarea>
+        <p class="error" id="error"></p>
+        <button type="submit">Submit</button>
+        <p class="success" id="success"></p>
+      </form>
+    </div>
+
+    <div class="card" id="todo">
+      <h2>Dynamic To-Do List</h2>
+      <div class="todo-input">
+        <input type="text" id="taskInput" placeholder="Enter a task">
+        <button onclick="addTask()">Add</button>
+      </div>
+      <ul id="taskList"></ul>
+    </div>
+
+  </div>
+</div>
+
+<script>
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  let name = document.getElementById("name").value.trim();
+  let email = document.getElementById("email").value.trim();
+  let message = document.getElementById("message").value.trim();
+  let error = document.getElementById("error");
+  let success = document.getElementById("success");
+
+  let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+  if (name === "" || email === "" || message === "") {
+    error.textContent = "Please fill all fields.";
+    success.textContent = "";
+  } else if (!email.match(emailPattern)) {
+    error.textContent = "Please enter a valid email address.";
+    success.textContent = "";
+  } else {
+    error.textContent = "";
+    success.textContent = "Form submitted successfully!";
+    this.reset();
+  }
+});
+
+function addTask() {
+  let input = document.getElementById("taskInput");
+  let task = input.value.trim();
+
+  if (task === "") {
+    alert("Please enter a task");
+    return;
+  }
+
+  let li = document.createElement("li");
+  li.innerHTML = task + ' <button class="delete" onclick="this.parentElement.remove()">Delete</button>';
+
+  document.getElementById("taskList").appendChild(li);
+  input.value = "";
+}
+</script>
+
+</body>
+</html>
